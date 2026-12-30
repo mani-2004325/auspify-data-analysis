@@ -1,0 +1,1064 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyM5/lUi/mMSigbdHn2ikuwd",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/mani-2004325/auspify-data-analysis/blob/main/auspify-data-analysis-task-1\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "df = pd.read_csv(\"Dataset.csv\")\n",
+        "df.head()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 206
+        },
+        "id": "RKlYOchWwREI",
+        "outputId": "8d38fbd4-c581-4bca-b212-c79a279d1fa2"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "  show_id     type                             title         director  \\\n",
+              "0      s1    Movie              Dick Johnson Is Dead  Kirsten Johnson   \n",
+              "1      s3  TV Show                         Ganglands  Julien Leclercq   \n",
+              "2      s6  TV Show                     Midnight Mass    Mike Flanagan   \n",
+              "3     s14    Movie  Confessions of an Invisible Girl    Bruno Garotti   \n",
+              "4      s8    Movie                           Sankofa     Haile Gerima   \n",
+              "\n",
+              "         country date_added  release_year rating  duration  \\\n",
+              "0  United States  9/25/2021          2020  PG-13    90 min   \n",
+              "1         France  9/24/2021          2021  TV-MA  1 Season   \n",
+              "2  United States  9/24/2021          2021  TV-MA  1 Season   \n",
+              "3         Brazil  9/22/2021          2021  TV-PG    91 min   \n",
+              "4  United States  9/24/2021          1993  TV-MA   125 min   \n",
+              "\n",
+              "                                           listed_in  \n",
+              "0                                      Documentaries  \n",
+              "1  Crime TV Shows, International TV Shows, TV Act...  \n",
+              "2                 TV Dramas, TV Horror, TV Mysteries  \n",
+              "3                 Children & Family Movies, Comedies  \n",
+              "4   Dramas, Independent Movies, International Movies  "
+            ],
+            "text/html": [
+              "\n",
+              "  <div id=\"df-b4a8f8a7-2690-4c8f-ad62-82ccc7ec828e\" class=\"colab-df-container\">\n",
+              "    <div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>show_id</th>\n",
+              "      <th>type</th>\n",
+              "      <th>title</th>\n",
+              "      <th>director</th>\n",
+              "      <th>country</th>\n",
+              "      <th>date_added</th>\n",
+              "      <th>release_year</th>\n",
+              "      <th>rating</th>\n",
+              "      <th>duration</th>\n",
+              "      <th>listed_in</th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>0</th>\n",
+              "      <td>s1</td>\n",
+              "      <td>Movie</td>\n",
+              "      <td>Dick Johnson Is Dead</td>\n",
+              "      <td>Kirsten Johnson</td>\n",
+              "      <td>United States</td>\n",
+              "      <td>9/25/2021</td>\n",
+              "      <td>2020</td>\n",
+              "      <td>PG-13</td>\n",
+              "      <td>90 min</td>\n",
+              "      <td>Documentaries</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>1</th>\n",
+              "      <td>s3</td>\n",
+              "      <td>TV Show</td>\n",
+              "      <td>Ganglands</td>\n",
+              "      <td>Julien Leclercq</td>\n",
+              "      <td>France</td>\n",
+              "      <td>9/24/2021</td>\n",
+              "      <td>2021</td>\n",
+              "      <td>TV-MA</td>\n",
+              "      <td>1 Season</td>\n",
+              "      <td>Crime TV Shows, International TV Shows, TV Act...</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>2</th>\n",
+              "      <td>s6</td>\n",
+              "      <td>TV Show</td>\n",
+              "      <td>Midnight Mass</td>\n",
+              "      <td>Mike Flanagan</td>\n",
+              "      <td>United States</td>\n",
+              "      <td>9/24/2021</td>\n",
+              "      <td>2021</td>\n",
+              "      <td>TV-MA</td>\n",
+              "      <td>1 Season</td>\n",
+              "      <td>TV Dramas, TV Horror, TV Mysteries</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>3</th>\n",
+              "      <td>s14</td>\n",
+              "      <td>Movie</td>\n",
+              "      <td>Confessions of an Invisible Girl</td>\n",
+              "      <td>Bruno Garotti</td>\n",
+              "      <td>Brazil</td>\n",
+              "      <td>9/22/2021</td>\n",
+              "      <td>2021</td>\n",
+              "      <td>TV-PG</td>\n",
+              "      <td>91 min</td>\n",
+              "      <td>Children &amp; Family Movies, Comedies</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>4</th>\n",
+              "      <td>s8</td>\n",
+              "      <td>Movie</td>\n",
+              "      <td>Sankofa</td>\n",
+              "      <td>Haile Gerima</td>\n",
+              "      <td>United States</td>\n",
+              "      <td>9/24/2021</td>\n",
+              "      <td>1993</td>\n",
+              "      <td>TV-MA</td>\n",
+              "      <td>125 min</td>\n",
+              "      <td>Dramas, Independent Movies, International Movies</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div>\n",
+              "    <div class=\"colab-df-buttons\">\n",
+              "\n",
+              "  <div class=\"colab-df-container\">\n",
+              "    <button class=\"colab-df-convert\" onclick=\"convertToInteractive('df-b4a8f8a7-2690-4c8f-ad62-82ccc7ec828e')\"\n",
+              "            title=\"Convert this dataframe to an interactive table.\"\n",
+              "            style=\"display:none;\">\n",
+              "\n",
+              "  <svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\">\n",
+              "    <path d=\"M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z\"/>\n",
+              "  </svg>\n",
+              "    </button>\n",
+              "\n",
+              "  <style>\n",
+              "    .colab-df-container {\n",
+              "      display:flex;\n",
+              "      gap: 12px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert {\n",
+              "      background-color: #E8F0FE;\n",
+              "      border: none;\n",
+              "      border-radius: 50%;\n",
+              "      cursor: pointer;\n",
+              "      display: none;\n",
+              "      fill: #1967D2;\n",
+              "      height: 32px;\n",
+              "      padding: 0 0 0 0;\n",
+              "      width: 32px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert:hover {\n",
+              "      background-color: #E2EBFA;\n",
+              "      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);\n",
+              "      fill: #174EA6;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-buttons div {\n",
+              "      margin-bottom: 4px;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert {\n",
+              "      background-color: #3B4455;\n",
+              "      fill: #D2E3FC;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert:hover {\n",
+              "      background-color: #434B5C;\n",
+              "      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);\n",
+              "      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));\n",
+              "      fill: #FFFFFF;\n",
+              "    }\n",
+              "  </style>\n",
+              "\n",
+              "    <script>\n",
+              "      const buttonEl =\n",
+              "        document.querySelector('#df-b4a8f8a7-2690-4c8f-ad62-82ccc7ec828e button.colab-df-convert');\n",
+              "      buttonEl.style.display =\n",
+              "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
+              "\n",
+              "      async function convertToInteractive(key) {\n",
+              "        const element = document.querySelector('#df-b4a8f8a7-2690-4c8f-ad62-82ccc7ec828e');\n",
+              "        const dataTable =\n",
+              "          await google.colab.kernel.invokeFunction('convertToInteractive',\n",
+              "                                                    [key], {});\n",
+              "        if (!dataTable) return;\n",
+              "\n",
+              "        const docLinkHtml = 'Like what you see? Visit the ' +\n",
+              "          '<a target=\"_blank\" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'\n",
+              "          + ' to learn more about interactive tables.';\n",
+              "        element.innerHTML = '';\n",
+              "        dataTable['output_type'] = 'display_data';\n",
+              "        await google.colab.output.renderOutput(dataTable, element);\n",
+              "        const docLink = document.createElement('div');\n",
+              "        docLink.innerHTML = docLinkHtml;\n",
+              "        element.appendChild(docLink);\n",
+              "      }\n",
+              "    </script>\n",
+              "  </div>\n",
+              "\n",
+              "\n",
+              "    </div>\n",
+              "  </div>\n"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "dataframe",
+              "variable_name": "df",
+              "summary": "{\n  \"name\": \"df\",\n  \"rows\": 8790,\n  \"fields\": [\n    {\n      \"column\": \"show_id\",\n      \"properties\": {\n        \"dtype\": \"string\",\n        \"num_unique_values\": 8790,\n        \"samples\": [\n          \"s5505\",\n          \"s6264\",\n          \"s1463\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"type\",\n      \"properties\": {\n        \"dtype\": \"category\",\n        \"num_unique_values\": 2,\n        \"samples\": [\n          \"TV Show\",\n          \"Movie\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"title\",\n      \"properties\": {\n        \"dtype\": \"string\",\n        \"num_unique_values\": 8787,\n        \"samples\": [\n          \"Your Excellency\",\n          \"Paradise Lost\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"director\",\n      \"properties\": {\n        \"dtype\": \"string\",\n        \"num_unique_values\": 4528,\n        \"samples\": [\n          \"Ian Samuels\",\n          \"R\\u00e9my Four, Julien War\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"country\",\n      \"properties\": {\n        \"dtype\": \"category\",\n        \"num_unique_values\": 86,\n        \"samples\": [\n          \"Guatemala\",\n          \"United States\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"date_added\",\n      \"properties\": {\n        \"dtype\": \"object\",\n        \"num_unique_values\": 1713,\n        \"samples\": [\n          \"12/21/2019\",\n          \"2/17/2017\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"release_year\",\n      \"properties\": {\n        \"dtype\": \"number\",\n        \"std\": 8,\n        \"min\": 1925,\n        \"max\": 2021,\n        \"num_unique_values\": 74,\n        \"samples\": [\n          2013,\n          1977\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"rating\",\n      \"properties\": {\n        \"dtype\": \"category\",\n        \"num_unique_values\": 14,\n        \"samples\": [\n          \"G\",\n          \"NR\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"duration\",\n      \"properties\": {\n        \"dtype\": \"category\",\n        \"num_unique_values\": 220,\n        \"samples\": [\n          \"162 min\",\n          \"52 min\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    },\n    {\n      \"column\": \"listed_in\",\n      \"properties\": {\n        \"dtype\": \"category\",\n        \"num_unique_values\": 513,\n        \"samples\": [\n          \"Romantic TV Shows, TV Comedies\",\n          \"Classic & Cult TV, TV Comedies\"\n        ],\n        \"semantic_type\": \"\",\n        \"description\": \"\"\n      }\n    }\n  ]\n}"
+            }
+          },
+          "metadata": {},
+          "execution_count": 12
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(df.shape)\n",
+        "print(df.isna().sum())\n",
+        "print(df.eq(\"Not Given\").sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "bxwrxp-4zQjx",
+        "outputId": "50355c20-3a4c-415b-db77-4c85f39735db"
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "(8790, 10)\n",
+            "show_id         0\n",
+            "type            0\n",
+            "title           0\n",
+            "director        0\n",
+            "country         0\n",
+            "date_added      0\n",
+            "release_year    0\n",
+            "rating          0\n",
+            "duration        0\n",
+            "listed_in       0\n",
+            "dtype: int64\n",
+            "show_id            0\n",
+            "type               0\n",
+            "title              0\n",
+            "director        2588\n",
+            "country          287\n",
+            "date_added         0\n",
+            "release_year       0\n",
+            "rating             0\n",
+            "duration           0\n",
+            "listed_in          0\n",
+            "dtype: int64\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df = df.replace(\"Not Given\", \"Unknown\")\n",
+        "print(df.eq(\"Not Given\").sum().sum())\n",
+        "print((df[\"director\"] == \"Unknown\").sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "6vpnxjat0HWH",
+        "outputId": "dcb57737-21cb-46f3-d62f-2402c6019aa2"
+      },
+      "execution_count": 14,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "0\n",
+            "2588\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "for col in [\"type\", \"country\", \"rating\"]:\n",
+        "    df[col] = df[col].str.strip()\n",
+        "\n",
+        "print(df[\"rating\"].value_counts())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "yR44GqwB0Um2",
+        "outputId": "0bc67ce0-3a9e-45ec-c836-8a2edf2a1cbc"
+      },
+      "execution_count": 15,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "rating\n",
+            "TV-MA       3205\n",
+            "TV-14       2157\n",
+            "TV-PG        861\n",
+            "R            799\n",
+            "PG-13        490\n",
+            "TV-Y7        333\n",
+            "TV-Y         306\n",
+            "PG           287\n",
+            "TV-G         220\n",
+            "NR            79\n",
+            "G             41\n",
+            "TV-Y7-FV       6\n",
+            "NC-17          3\n",
+            "UR             3\n",
+            "Name: count, dtype: int64\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df[\"rating\"] = df[\"rating\"].replace(\"UR\", \"NR\")\n",
+        "print(df[\"rating\"].value_counts())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "wP2N_30M0ko1",
+        "outputId": "51700035-b540-41dc-96d7-1ec1f801f8b8"
+      },
+      "execution_count": 16,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "rating\n",
+            "TV-MA       3205\n",
+            "TV-14       2157\n",
+            "TV-PG        861\n",
+            "R            799\n",
+            "PG-13        490\n",
+            "TV-Y7        333\n",
+            "TV-Y         306\n",
+            "PG           287\n",
+            "TV-G         220\n",
+            "NR            82\n",
+            "G             41\n",
+            "TV-Y7-FV       6\n",
+            "NC-17          3\n",
+            "Name: count, dtype: int64\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "odd = df[df[\"title\"].map(type) != str]\n",
+        "print(odd.shape[0])\n",
+        "odd[[\"show_id\", \"title\", \"type\", \"country\"]]"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 70
+        },
+        "id": "KnKy84na1CqT",
+        "outputId": "2fde9d6f-0a6b-4df9-ca4e-5ed8a907560b"
+      },
+      "execution_count": 17,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "0\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "Empty DataFrame\n",
+              "Columns: [show_id, title, type, country]\n",
+              "Index: []"
+            ],
+            "text/html": [
+              "\n",
+              "  <div id=\"df-bb44fae3-bc38-4d65-b728-8ffa3add9540\" class=\"colab-df-container\">\n",
+              "    <div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>show_id</th>\n",
+              "      <th>title</th>\n",
+              "      <th>type</th>\n",
+              "      <th>country</th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div>\n",
+              "    <div class=\"colab-df-buttons\">\n",
+              "\n",
+              "  <div class=\"colab-df-container\">\n",
+              "    <button class=\"colab-df-convert\" onclick=\"convertToInteractive('df-bb44fae3-bc38-4d65-b728-8ffa3add9540')\"\n",
+              "            title=\"Convert this dataframe to an interactive table.\"\n",
+              "            style=\"display:none;\">\n",
+              "\n",
+              "  <svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\">\n",
+              "    <path d=\"M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z\"/>\n",
+              "  </svg>\n",
+              "    </button>\n",
+              "\n",
+              "  <style>\n",
+              "    .colab-df-container {\n",
+              "      display:flex;\n",
+              "      gap: 12px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert {\n",
+              "      background-color: #E8F0FE;\n",
+              "      border: none;\n",
+              "      border-radius: 50%;\n",
+              "      cursor: pointer;\n",
+              "      display: none;\n",
+              "      fill: #1967D2;\n",
+              "      height: 32px;\n",
+              "      padding: 0 0 0 0;\n",
+              "      width: 32px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert:hover {\n",
+              "      background-color: #E2EBFA;\n",
+              "      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);\n",
+              "      fill: #174EA6;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-buttons div {\n",
+              "      margin-bottom: 4px;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert {\n",
+              "      background-color: #3B4455;\n",
+              "      fill: #D2E3FC;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert:hover {\n",
+              "      background-color: #434B5C;\n",
+              "      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);\n",
+              "      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));\n",
+              "      fill: #FFFFFF;\n",
+              "    }\n",
+              "  </style>\n",
+              "\n",
+              "    <script>\n",
+              "      const buttonEl =\n",
+              "        document.querySelector('#df-bb44fae3-bc38-4d65-b728-8ffa3add9540 button.colab-df-convert');\n",
+              "      buttonEl.style.display =\n",
+              "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
+              "\n",
+              "      async function convertToInteractive(key) {\n",
+              "        const element = document.querySelector('#df-bb44fae3-bc38-4d65-b728-8ffa3add9540');\n",
+              "        const dataTable =\n",
+              "          await google.colab.kernel.invokeFunction('convertToInteractive',\n",
+              "                                                    [key], {});\n",
+              "        if (!dataTable) return;\n",
+              "\n",
+              "        const docLinkHtml = 'Like what you see? Visit the ' +\n",
+              "          '<a target=\"_blank\" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'\n",
+              "          + ' to learn more about interactive tables.';\n",
+              "        element.innerHTML = '';\n",
+              "        dataTable['output_type'] = 'display_data';\n",
+              "        await google.colab.output.renderOutput(dataTable, element);\n",
+              "        const docLink = document.createElement('div');\n",
+              "        docLink.innerHTML = docLinkHtml;\n",
+              "        element.appendChild(docLink);\n",
+              "      }\n",
+              "    </script>\n",
+              "  </div>\n",
+              "\n",
+              "\n",
+              "    </div>\n",
+              "  </div>\n"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "dataframe",
+              "repr_error": "Out of range float values are not JSON compliant: nan"
+            }
+          },
+          "metadata": {},
+          "execution_count": 17
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "raw = pd.read_csv(\"Dataset.csv\")\n",
+        "odd = raw[raw[\"title\"].map(type) != str]\n",
+        "print(odd.shape[0])\n",
+        "print(odd[[\"show_id\", \"title\"]].to_string())"
+      ],
+      "metadata": {
+        "id": "rhsEDg5J32MH"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "pattern = r\"^(\\d{4}-\\d{2}-\\d{2}.*|\\d{1,2}-[A-Za-z]{3}|0\\.\\d+|\\d{1,2}:\\d{2}:\\d{2})$\"\n",
+        "odd = raw[raw[\"title\"].str.match(pattern)]\n",
+        "print(odd.shape[0])\n",
+        "print(odd[[\"show_id\", \"title\"]].to_string())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "qsqWn5xj4RU2",
+        "outputId": "5a257da9-afde-429a-a864-9bb0cf2596f9"
+      },
+      "execution_count": 18,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "7\n",
+            "     show_id   title\n",
+            "393    s3997   9-Feb\n",
+            "537    s5965   9-Feb\n",
+            "2925   s3963  15-Aug\n",
+            "3285   s4523  22-Jul\n",
+            "4259   s5964   1-Oct\n",
+            "4260   s5966  22-Jul\n",
+            "4261   s5967  15-Aug\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "fixes = {\n",
+        "    \"9-Feb\": \"9 February\",\n",
+        "    \"15-Aug\": \"15 August\",\n",
+        "    \"22-Jul\": \"22 July\",\n",
+        "    \"1-Oct\": \"1 October\"\n",
+        "}\n",
+        "df[\"title\"] = df[\"title\"].replace(fixes)\n",
+        "print(df.loc[df[\"show_id\"].isin(odd[\"show_id\"]), [\"show_id\", \"title\"]])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "BOsn7vVt4lk2",
+        "outputId": "42e850aa-74c8-4c3b-fedd-3064b5220592"
+      },
+      "execution_count": 19,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "     show_id       title\n",
+            "393    s3997  9 February\n",
+            "537    s5965  9 February\n",
+            "2925   s3963   15 August\n",
+            "3285   s4523     22 July\n",
+            "4259   s5964   1 October\n",
+            "4260   s5966     22 July\n",
+            "4261   s5967   15 August\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "cols = df.columns.drop(\"show_id\")\n",
+        "\n",
+        "print(df.duplicated().sum())\n",
+        "print(df.duplicated(subset=cols).sum())\n",
+        "\n",
+        "df[df.duplicated(subset=cols, keep=False)].sort_values(\"title\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 272
+        },
+        "id": "gMaZXSqh42Gq",
+        "outputId": "029ced8b-a6c7-417e-9bfe-4114965af533"
+      },
+      "execution_count": 20,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "0\n",
+            "3\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "     show_id     type       title            director   country  date_added  \\\n",
+              "2925   s3963    Movie   15 August  Swapnaneel Jayakar     India   3/29/2019   \n",
+              "4261   s5967    Movie   15 August  Swapnaneel Jayakar     India   3/29/2019   \n",
+              "3285   s4523    Movie     22 July     Paul Greengrass    Norway  10/10/2018   \n",
+              "4260   s5966    Movie     22 July     Paul Greengrass    Norway  10/10/2018   \n",
+              "393    s3997  TV Show  9 February             Unknown  Pakistan   3/20/2019   \n",
+              "537    s5965  TV Show  9 February             Unknown  Pakistan   3/20/2019   \n",
+              "\n",
+              "      release_year rating  duration                             listed_in  \n",
+              "2925          2019  TV-14   124 min  Comedies, Dramas, Independent Movies  \n",
+              "4261          2019  TV-14   124 min  Comedies, Dramas, Independent Movies  \n",
+              "3285          2018      R   144 min                     Dramas, Thrillers  \n",
+              "4260          2018      R   144 min                     Dramas, Thrillers  \n",
+              "393           2018  TV-14  1 Season     International TV Shows, TV Dramas  \n",
+              "537           2018  TV-14  1 Season     International TV Shows, TV Dramas  "
+            ],
+            "text/html": [
+              "\n",
+              "  <div id=\"df-e24e660f-817f-4d7b-97af-d0829fdf7003\" class=\"colab-df-container\">\n",
+              "    <div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>show_id</th>\n",
+              "      <th>type</th>\n",
+              "      <th>title</th>\n",
+              "      <th>director</th>\n",
+              "      <th>country</th>\n",
+              "      <th>date_added</th>\n",
+              "      <th>release_year</th>\n",
+              "      <th>rating</th>\n",
+              "      <th>duration</th>\n",
+              "      <th>listed_in</th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>2925</th>\n",
+              "      <td>s3963</td>\n",
+              "      <td>Movie</td>\n",
+              "      <td>15 August</td>\n",
+              "      <td>Swapnaneel Jayakar</td>\n",
+              "      <td>India</td>\n",
+              "      <td>3/29/2019</td>\n",
+              "      <td>2019</td>\n",
+              "      <td>TV-14</td>\n",
+              "      <td>124 min</td>\n",
+              "      <td>Comedies, Dramas, Independent Movies</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>4261</th>\n",
+              "      <td>s5967</td>\n",
+              "      <td>Movie</td>\n",
+              "      <td>15 August</td>\n",
+              "      <td>Swapnaneel Jayakar</td>\n",
+              "      <td>India</td>\n",
+              "      <td>3/29/2019</td>\n",
+              "      <td>2019</td>\n",
+              "      <td>TV-14</td>\n",
+              "      <td>124 min</td>\n",
+              "      <td>Comedies, Dramas, Independent Movies</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>3285</th>\n",
+              "      <td>s4523</td>\n",
+              "      <td>Movie</td>\n",
+              "      <td>22 July</td>\n",
+              "      <td>Paul Greengrass</td>\n",
+              "      <td>Norway</td>\n",
+              "      <td>10/10/2018</td>\n",
+              "      <td>2018</td>\n",
+              "      <td>R</td>\n",
+              "      <td>144 min</td>\n",
+              "      <td>Dramas, Thrillers</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>4260</th>\n",
+              "      <td>s5966</td>\n",
+              "      <td>Movie</td>\n",
+              "      <td>22 July</td>\n",
+              "      <td>Paul Greengrass</td>\n",
+              "      <td>Norway</td>\n",
+              "      <td>10/10/2018</td>\n",
+              "      <td>2018</td>\n",
+              "      <td>R</td>\n",
+              "      <td>144 min</td>\n",
+              "      <td>Dramas, Thrillers</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>393</th>\n",
+              "      <td>s3997</td>\n",
+              "      <td>TV Show</td>\n",
+              "      <td>9 February</td>\n",
+              "      <td>Unknown</td>\n",
+              "      <td>Pakistan</td>\n",
+              "      <td>3/20/2019</td>\n",
+              "      <td>2018</td>\n",
+              "      <td>TV-14</td>\n",
+              "      <td>1 Season</td>\n",
+              "      <td>International TV Shows, TV Dramas</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>537</th>\n",
+              "      <td>s5965</td>\n",
+              "      <td>TV Show</td>\n",
+              "      <td>9 February</td>\n",
+              "      <td>Unknown</td>\n",
+              "      <td>Pakistan</td>\n",
+              "      <td>3/20/2019</td>\n",
+              "      <td>2018</td>\n",
+              "      <td>TV-14</td>\n",
+              "      <td>1 Season</td>\n",
+              "      <td>International TV Shows, TV Dramas</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div>\n",
+              "    <div class=\"colab-df-buttons\">\n",
+              "\n",
+              "  <div class=\"colab-df-container\">\n",
+              "    <button class=\"colab-df-convert\" onclick=\"convertToInteractive('df-e24e660f-817f-4d7b-97af-d0829fdf7003')\"\n",
+              "            title=\"Convert this dataframe to an interactive table.\"\n",
+              "            style=\"display:none;\">\n",
+              "\n",
+              "  <svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\">\n",
+              "    <path d=\"M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z\"/>\n",
+              "  </svg>\n",
+              "    </button>\n",
+              "\n",
+              "  <style>\n",
+              "    .colab-df-container {\n",
+              "      display:flex;\n",
+              "      gap: 12px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert {\n",
+              "      background-color: #E8F0FE;\n",
+              "      border: none;\n",
+              "      border-radius: 50%;\n",
+              "      cursor: pointer;\n",
+              "      display: none;\n",
+              "      fill: #1967D2;\n",
+              "      height: 32px;\n",
+              "      padding: 0 0 0 0;\n",
+              "      width: 32px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert:hover {\n",
+              "      background-color: #E2EBFA;\n",
+              "      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);\n",
+              "      fill: #174EA6;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-buttons div {\n",
+              "      margin-bottom: 4px;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert {\n",
+              "      background-color: #3B4455;\n",
+              "      fill: #D2E3FC;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert:hover {\n",
+              "      background-color: #434B5C;\n",
+              "      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);\n",
+              "      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));\n",
+              "      fill: #FFFFFF;\n",
+              "    }\n",
+              "  </style>\n",
+              "\n",
+              "    <script>\n",
+              "      const buttonEl =\n",
+              "        document.querySelector('#df-e24e660f-817f-4d7b-97af-d0829fdf7003 button.colab-df-convert');\n",
+              "      buttonEl.style.display =\n",
+              "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
+              "\n",
+              "      async function convertToInteractive(key) {\n",
+              "        const element = document.querySelector('#df-e24e660f-817f-4d7b-97af-d0829fdf7003');\n",
+              "        const dataTable =\n",
+              "          await google.colab.kernel.invokeFunction('convertToInteractive',\n",
+              "                                                    [key], {});\n",
+              "        if (!dataTable) return;\n",
+              "\n",
+              "        const docLinkHtml = 'Like what you see? Visit the ' +\n",
+              "          '<a target=\"_blank\" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'\n",
+              "          + ' to learn more about interactive tables.';\n",
+              "        element.innerHTML = '';\n",
+              "        dataTable['output_type'] = 'display_data';\n",
+              "        await google.colab.output.renderOutput(dataTable, element);\n",
+              "        const docLink = document.createElement('div');\n",
+              "        docLink.innerHTML = docLinkHtml;\n",
+              "        element.appendChild(docLink);\n",
+              "      }\n",
+              "    </script>\n",
+              "  </div>\n",
+              "\n",
+              "\n",
+              "    </div>\n",
+              "  </div>\n"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "dataframe",
+              "repr_error": "0"
+            }
+          },
+          "metadata": {},
+          "execution_count": 20
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df = df.replace(\"Not Given\", \"Unknown\")\n",
+        "df[\"rating\"] = df[\"rating\"].replace(\"UR\", \"NR\")\n",
+        "df[\"title\"] = df[\"title\"].replace(fixes)\n",
+        "\n",
+        "for col in [\"title\", \"director\"]:\n",
+        "    df[col] = df[col].str.split().str.join(\" \")\n",
+        "\n",
+        "df = df.drop_duplicates(subset=df.columns.drop(\"show_id\"))\n",
+        "\n",
+        "print(df.shape)\n",
+        "print(df.eq(\"Not Given\").sum().sum())\n",
+        "print((df[\"rating\"] == \"UR\").sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "1Wsqqs775H1D",
+        "outputId": "067f7603-4014-429b-d741-a965117b82f8"
+      },
+      "execution_count": 21,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "(8786, 10)\n",
+            "0\n",
+            "0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.to_csv(\"netflix_cleaned.csv\", index=False)\n",
+        "\n",
+        "check = pd.read_csv(\"netflix_cleaned.csv\")\n",
+        "print(check.shape)\n",
+        "\n",
+        "from google.colab import files\n",
+        "files.download(\"netflix_cleaned.csv\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 34
+        },
+        "id": "2ghBiMZf5TGK",
+        "outputId": "90641393-b196-4dd0-cb4f-b44aab74c49f"
+      },
+      "execution_count": 22,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "(8786, 10)\n"
+          ]
+        },
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.Javascript object>"
+            ],
+            "application/javascript": [
+              "\n",
+              "    async function download(id, filename, size) {\n",
+              "      if (!google.colab.kernel.accessAllowed) {\n",
+              "        return;\n",
+              "      }\n",
+              "      const div = document.createElement('div');\n",
+              "      const label = document.createElement('label');\n",
+              "      label.textContent = `Downloading \"${filename}\": `;\n",
+              "      div.appendChild(label);\n",
+              "      const progress = document.createElement('progress');\n",
+              "      progress.max = size;\n",
+              "      div.appendChild(progress);\n",
+              "      document.body.appendChild(div);\n",
+              "\n",
+              "      const buffers = [];\n",
+              "      let downloaded = 0;\n",
+              "\n",
+              "      const channel = await google.colab.kernel.comms.open(id);\n",
+              "      // Send a message to notify the kernel that we're ready.\n",
+              "      channel.send({})\n",
+              "\n",
+              "      for await (const message of channel.messages) {\n",
+              "        // Send a message to notify the kernel that we're ready.\n",
+              "        channel.send({})\n",
+              "        if (message.buffers) {\n",
+              "          for (const buffer of message.buffers) {\n",
+              "            buffers.push(buffer);\n",
+              "            downloaded += buffer.byteLength;\n",
+              "            progress.value = downloaded;\n",
+              "          }\n",
+              "        }\n",
+              "      }\n",
+              "      const blob = new Blob(buffers, {type: 'application/binary'});\n",
+              "      const a = document.createElement('a');\n",
+              "      a.href = window.URL.createObjectURL(blob);\n",
+              "      a.download = filename;\n",
+              "      div.appendChild(a);\n",
+              "      a.click();\n",
+              "      div.remove();\n",
+              "    }\n",
+              "  "
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.Javascript object>"
+            ],
+            "application/javascript": [
+              "download(\"download_cc82f74e-685b-43be-a465-2ec599d0bc87\", \"netflix_cleaned.csv\", 1056654)"
+            ]
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "## Summary\n",
+        "**Netflix Data Cleaning & Preparation**\n",
+        "\n",
+        "I cleaned a Netflix dataset with 8,790 rows and 10 columns.\n",
+        "\n",
+        "- There were no blank cells, but \"Not Given\" appeared 2,588 times in director and 287 times in country. I replaced it with \"Unknown\".\n",
+        "- I merged the rating \"UR\" (3 rows) into \"NR\".\n",
+        "- Seven titles had been changed into short dates, such as \"22-Jul\". I rewrote them as \"22 July\".\n",
+        "- I removed extra spaces and 4 duplicate entries, ignoring show_id when comparing.\n",
+        "\n",
+        "The final dataset has 8,786 rows and is saved as netflix_cleaned.csv"
+      ],
+      "metadata": {
+        "id": "nh0qDkun6EZ2"
+      }
+    }
+  ]
+}
